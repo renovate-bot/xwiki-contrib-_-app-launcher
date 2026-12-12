@@ -243,7 +243,7 @@ class DefaultUserFavoritesManagerTest
     }
 
     @Test
-    void guestCannotSetFavorites() throws Exception
+    void guestCannotSetFavorites()
     {
         this.xcontext.setUserReference(null);
 

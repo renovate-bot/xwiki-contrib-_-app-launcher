@@ -48,13 +48,15 @@ class LayoutContextTest
         shortcuts.clear();
 
         assertEquals(List.of(CI), context.shortcuts());
-        assertThrows(UnsupportedOperationException.class, () -> context.shortcuts().add(CI));
+        List<Shortcut> copy = context.shortcuts();
+        assertThrows(UnsupportedOperationException.class, () -> copy.add(CI));
     }
 
     @Test
     void nullShortcutsAreRejected()
     {
         assertThrows(NullPointerException.class, () -> new LayoutContext(null));
-        assertThrows(NullPointerException.class, () -> new LayoutContext(Arrays.asList(CI, null)));
+        List<Shortcut> withNull = Arrays.asList(CI, null);
+        assertThrows(NullPointerException.class, () -> new LayoutContext(withNull));
     }
 }

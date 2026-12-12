@@ -182,10 +182,10 @@ class DefaultApplicationSuggesterTest
             + "\"comment\":\"Useful\",\"category\":\"Development\"}", body.getValue());
 
         // Only the administrator who has an address is written to.
-        verify(this.mailer).send(eq(List.of("admin@example.org")),
-            eq("applauncher.suggestion.mail.subject[CI]"),
-            eq("applauncher.suggestion.mail.body[" + ALICE + ", CI, https://ci.example.org, Builds, Development, "
-                + "Useful]"));
+        verify(this.mailer).send(List.of("admin@example.org"),
+            "applauncher.suggestion.mail.subject[CI]",
+            "applauncher.suggestion.mail.body[" + ALICE + ", CI, https://ci.example.org, Builds, Development, "
+                + "Useful]");
     }
 
     @Test

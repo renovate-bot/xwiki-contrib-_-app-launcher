@@ -115,7 +115,8 @@ class CatalogAdministrationTest
         this.xcontext = this.oldcore.getXWikiContext();
         this.xcontext.setWikiId(WIKI);
         this.xcontext.setUserReference(new DocumentReference(WIKI, "XWiki", "Admin"));
-        when(this.userReferenceResolver.resolve(any())).thenReturn(mock(UserReference.class));
+        UserReference userReference = mock(UserReference.class);
+        when(this.userReferenceResolver.resolve(any())).thenReturn(userReference);
         when(this.authorization.hasAccess(Right.ADMIN, WIKI_REFERENCE)).thenReturn(true);
         when(this.validator.validateSave(any())).thenReturn(List.of());
         when(this.validator.validateDeletion(any())).thenReturn(List.of());

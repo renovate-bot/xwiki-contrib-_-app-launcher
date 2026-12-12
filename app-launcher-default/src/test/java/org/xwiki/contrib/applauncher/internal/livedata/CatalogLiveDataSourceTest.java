@@ -91,7 +91,7 @@ class CatalogLiveDataSourceTest
     private ContextualLocalizationManager localization;
 
     @BeforeEach
-    void setUp() throws Exception
+    void setUp()
     {
         this.oldcore.getXWikiContext().setWikiId(WIKI.getName());
         when(this.authorization.hasAccess(Right.ADMIN, WIKI)).thenReturn(true);

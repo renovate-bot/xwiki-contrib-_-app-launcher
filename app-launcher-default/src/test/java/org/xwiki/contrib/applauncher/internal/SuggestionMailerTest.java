@@ -104,7 +104,7 @@ class SuggestionMailerTest
     }
 
     @Test
-    void noSenderAddress() throws Exception
+    void noSenderAddress()
     {
         when(this.configuration.getFromAddress()).thenReturn(" ");
 
@@ -120,7 +120,7 @@ class SuggestionMailerTest
     }
 
     @Test
-    void queueRefusesTheMessages() throws Exception
+    void queueRefusesTheMessages()
     {
         when(this.mailSender.sendAsynchronously(any(), any(), any())).thenThrow(new IllegalStateException("Down"));
 

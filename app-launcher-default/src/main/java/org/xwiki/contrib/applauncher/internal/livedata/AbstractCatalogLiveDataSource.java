@@ -59,6 +59,8 @@ import com.xpn.xwiki.XWikiContext;
  * @version $Id$
  * @since 1.0.0
  */
+// A component is never compared to another one: the equality inherited from WithParameters is not used.
+@SuppressWarnings("java:S2160")
 public abstract class AbstractCatalogLiveDataSource extends WithParameters
     implements LiveDataSource, LiveDataEntryStore, LiveDataPropertyDescriptorStore
 {

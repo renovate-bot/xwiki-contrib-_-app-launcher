@@ -166,21 +166,21 @@ class CatalogSnapshotTest
     void newShortcutsAreAnnouncedDuringTheConfiguredDuration()
     {
         Instant now = Instant.parse("2026-12-09T12:00:00Z");
-        CatalogSnapshot catalog = new CatalogSnapshot(List.of(), List.of(), List.of(), 14);
+        CatalogSnapshot announcing = new CatalogSnapshot(List.of(), List.of(), List.of(), 14);
 
-        assertEquals(true, catalog.isNew(created(now.minus(Duration.ofDays(13))), now));
-        assertEquals(false, catalog.isNew(created(now.minus(Duration.ofDays(14))), now));
-        assertEquals(false, catalog.isNew(created(now.minus(Duration.ofDays(30))), now));
-        assertEquals(false, catalog.isNew(shortcut("old", "Old", "dev", false, false), now));
+        assertEquals(true, announcing.isNew(created(now.minus(Duration.ofDays(13))), now));
+        assertEquals(false, announcing.isNew(created(now.minus(Duration.ofDays(14))), now));
+        assertEquals(false, announcing.isNew(created(now.minus(Duration.ofDays(30))), now));
+        assertEquals(false, announcing.isNew(shortcut("old", "Old", "dev", false, false), now));
     }
 
     @Test
     void nothingIsNewWhenTheDurationIsZero()
     {
         Instant now = Instant.parse("2026-12-09T12:00:00Z");
-        CatalogSnapshot catalog = new CatalogSnapshot(List.of(), List.of(), List.of(), 0);
+        CatalogSnapshot silent = new CatalogSnapshot(List.of(), List.of(), List.of(), 0);
 
-        assertEquals(false, catalog.isNew(created(now), now));
+        assertEquals(false, silent.isNew(created(now), now));
     }
 
     @Test

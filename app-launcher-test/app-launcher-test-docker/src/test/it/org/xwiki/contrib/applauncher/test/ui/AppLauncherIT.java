@@ -20,6 +20,7 @@
 package org.xwiki.contrib.applauncher.test.ui;
 
 import java.io.File;
+import java.util.List;
 
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -34,6 +35,7 @@ import org.xwiki.test.docker.junit5.TestConfiguration;
 import org.xwiki.test.docker.junit5.UITest;
 import org.xwiki.test.ui.TestUtils;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -193,7 +195,9 @@ class AppLauncherIT
         setup.gotoPage(FAVORITES);
         new AppLauncherBlock().waitForShortcutIds(OPTIONAL, MANDATORY);
         setup.gotoPage(SELECTION);
-        new AppLauncherBlock().waitForShortcutIds(OPTIONAL, MANDATORY);
+        AppLauncherBlock selection = new AppLauncherBlock();
+        selection.waitForShortcutIds(OPTIONAL, MANDATORY);
+        assertEquals(List.of(OPTIONAL, MANDATORY), selection.getShortcutIds());
     }
 
     @Test
@@ -224,6 +228,7 @@ class AppLauncherIT
         block.waitForRecommendedIds();
         block.selectFilter("all");
         block.waitForRecommendedIds(OPTIONAL);
+        assertEquals(List.of(OPTIONAL), block.getRecommendedIds());
     }
 
     private void createShortcut(String id, String name, String url, String logo, boolean byDefault)

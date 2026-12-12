@@ -46,6 +46,8 @@ public class AppLauncherBlock extends BaseElement
 
     private static final String MINE = ".app-launcher-page-mine ";
 
+    private static final String RECOMMENDED = ".app-launcher-page-recommended ";
+
     /**
      * @return the identifiers of the displayed shortcuts, in order
      */
@@ -155,12 +157,25 @@ public class AppLauncherBlock extends BaseElement
         waitForIds(MINE, ids);
     }
 
+    /**
+     * @return the identifiers of the shortcuts of the group of recommended applications, in order
+     */
+    public List<String> getRecommendedIds()
+    {
+        return getIds(RECOMMENDED);
+    }
+
+    private List<String> getIds(String container)
+    {
+        return getDriver().findElementsWithoutWaiting(By.cssSelector(container + "li[data-app-launcher-id]"))
+            .stream().map(card -> card.getAttribute(ID_ATTRIBUTE)).toList();
+    }
+
     private void waitForIds(String container, String... ids)
     {
         getDriver().waitUntilCondition(driver -> {
             try {
-                return getDriver().findElementsWithoutWaiting(By.cssSelector(container + "li[data-app-launcher-id]"))
-                    .stream().map(card -> card.getAttribute(ID_ATTRIBUTE)).toList().equals(List.of(ids));
+                return getIds(container).equals(List.of(ids));
             } catch (StaleElementReferenceException e) {
                 return false;
             }
@@ -186,6 +201,6 @@ public class AppLauncherBlock extends BaseElement
      */
     public void waitForRecommendedIds(String... ids)
     {
-        waitForIds(".app-launcher-page-recommended ", ids);
+        waitForIds(RECOMMENDED, ids);
     }
 }

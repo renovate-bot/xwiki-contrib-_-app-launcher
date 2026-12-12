@@ -178,8 +178,9 @@ class FavoritesResourceTest
     @Test
     void setFavoritesRequiresFormToken() throws Exception
     {
+        Map<String, Object> body = body("app:git");
         WebApplicationException exception = assertThrows(WebApplicationException.class,
-            () -> this.resource.setFavorites(WIKI, null, body("app:git")));
+            () -> this.resource.setFavorites(WIKI, null, body));
 
         assertEquals(403, exception.getResponse().getStatus());
         assertEquals("Invalid or missing form token.", exception.getResponse().getEntity());
@@ -190,8 +191,9 @@ class FavoritesResourceTest
     @Test
     void setFavoritesRequiresValidFormToken() throws Exception
     {
+        Map<String, Object> body = body("app:git");
         WebApplicationException exception = assertThrows(WebApplicationException.class,
-            () -> this.resource.setFavorites(WIKI, "forged", body("app:git")));
+            () -> this.resource.setFavorites(WIKI, "forged", body));
 
         assertEquals(403, exception.getResponse().getStatus());
         assertEquals(MediaType.TEXT_PLAIN_TYPE, exception.getResponse().getMediaType());
@@ -214,8 +216,9 @@ class FavoritesResourceTest
     @CsvSource(delimiter = ';', value = { "token, forged", "forged, token", "token,", "token, ,token", "''" })
     void setFavoritesRejectsRepeatedFormTokenWithInvalidValue(String formToken) throws Exception
     {
+        Map<String, Object> body = body("app:git");
         WebApplicationException exception = assertThrows(WebApplicationException.class,
-            () -> this.resource.setFavorites(WIKI, formToken, body("app:git")));
+            () -> this.resource.setFavorites(WIKI, formToken, body));
 
         assertEquals(403, exception.getResponse().getStatus());
         verify(this.favoritesManager, never()).setFavorites(any(), any());
@@ -226,8 +229,9 @@ class FavoritesResourceTest
     {
         when(this.authorization.hasAccess(Right.VIEW, WIKI_REFERENCE)).thenReturn(false);
 
+        Map<String, Object> body = body("app:git");
         WebApplicationException exception = assertThrows(WebApplicationException.class,
-            () -> this.resource.setFavorites(WIKI, TOKEN, body("app:git")));
+            () -> this.resource.setFavorites(WIKI, TOKEN, body));
 
         assertEquals(403, exception.getResponse().getStatus());
         verify(this.favoritesManager, never()).setFavorites(any(), any());
@@ -238,8 +242,9 @@ class FavoritesResourceTest
     {
         when(this.xcontext.getUserReference()).thenReturn(null);
 
+        Map<String, Object> body = body("app:git");
         WebApplicationException exception = assertThrows(WebApplicationException.class,
-            () -> this.resource.setFavorites(WIKI, TOKEN, body("app:git")));
+            () -> this.resource.setFavorites(WIKI, TOKEN, body));
 
         assertEquals(401, exception.getResponse().getStatus());
         verify(this.favoritesManager, never()).setFavorites(any(), any());
@@ -281,8 +286,9 @@ class FavoritesResourceTest
         AppLauncherException cause = new AppLauncherException(reason, "Failure message");
         when(this.favoritesManager.setFavorites(ALICE, List.of(app("git")))).thenThrow(cause);
 
+        Map<String, Object> body = body("app:git");
         WebApplicationException exception = assertThrows(WebApplicationException.class,
-            () -> this.resource.setFavorites(WIKI, TOKEN, body("app:git")));
+            () -> this.resource.setFavorites(WIKI, TOKEN, body));
 
         assertEquals(status, exception.getResponse().getStatus());
         assertEquals("Failure message", exception.getResponse().getEntity());

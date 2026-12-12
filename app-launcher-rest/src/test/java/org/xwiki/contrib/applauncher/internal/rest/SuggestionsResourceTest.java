@@ -47,6 +47,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -109,7 +110,7 @@ class SuggestionsResourceTest
         this.resource.suggest(WIKI, TOKEN, Map.of("name", 12));
         this.resource.suggest(WIKI, TOKEN, null);
 
-        verify(this.suggester, org.mockito.Mockito.times(2)).suggest(new ApplicationSuggestion("", "", "", "", ""));
+        verify(this.suggester, times(2)).suggest(new ApplicationSuggestion("", "", "", "", ""));
     }
 
     @Test

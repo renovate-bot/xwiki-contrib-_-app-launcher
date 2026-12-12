@@ -194,7 +194,8 @@ class AdministrationScriptServiceTest
     @Test
     void saveShortcutOutsideServletRequest()
     {
-        when(this.container.getRequest()).thenReturn(mock(Request.class));
+        Request foreignRequest = mock(Request.class);
+        when(this.container.getRequest()).thenReturn(foreignRequest);
 
         assertEquals(List.of("message: applauncher.administration.error.method"),
             this.service.saveShortcut(true).get("errors"));

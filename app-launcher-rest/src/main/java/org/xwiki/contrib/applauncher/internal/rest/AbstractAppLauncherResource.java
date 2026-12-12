@@ -62,6 +62,8 @@ public abstract class AbstractAppLauncherResource implements XWikiRestComponent
     /**
      * The root path of the App Launcher resources.
      */
+    // The path of the resources is part of the REST API: clients rely on it, so it is not configurable.
+    @SuppressWarnings("java:S1075")
     protected static final String ROOT_PATH = "/wikis/{wikiName}/app-launcher";
 
     /**

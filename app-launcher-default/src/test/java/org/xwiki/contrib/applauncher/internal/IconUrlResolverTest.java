@@ -77,7 +77,8 @@ class IconUrlResolverTest
     void setUp() throws Exception
     {
         doReturn(this.mediaDocument).when(this.oldcore.getSpyXWiki()).getDocument(eq(MEDIA), any(XWikiContext.class));
-        when(this.mediaDocument.getAttachment("ci.png")).thenReturn(mock(XWikiAttachment.class));
+        XWikiAttachment attachment = mock(XWikiAttachment.class);
+        when(this.mediaDocument.getAttachment("ci.png")).thenReturn(attachment);
         when(this.mediaDocument.getAttachmentURL(eq("ci.png"), eq("download"), any(XWikiContext.class)))
             .thenReturn(CI_URL);
     }

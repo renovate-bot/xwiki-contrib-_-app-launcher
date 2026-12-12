@@ -195,7 +195,7 @@ class AppLauncherMacroTest
     }
 
     @Test
-    void missingLayoutIsReported() throws Exception
+    void missingLayoutIsReported()
     {
         this.componentManager.unregisterComponent(ShortcutLayout.class, "cards");
 
