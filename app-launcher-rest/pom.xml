@@ -25,7 +25,7 @@
   <parent>
     <groupId>org.xwiki.contrib.applauncher</groupId>
     <artifactId>app-launcher</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1-SNAPSHOT</version>
   </parent>
   <artifactId>app-launcher-rest</artifactId>
   <name>App Launcher - REST API</name>
