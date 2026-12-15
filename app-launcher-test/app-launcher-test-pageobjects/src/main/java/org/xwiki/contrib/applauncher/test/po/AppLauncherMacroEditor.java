@@ -19,10 +19,13 @@
  */
 package org.xwiki.contrib.applauncher.test.po;
 
+import java.util.Objects;
+
 import org.openqa.selenium.By;
 import org.xwiki.ckeditor.test.po.CKEditor;
 import org.xwiki.ckeditor.test.po.MacroDialogEditModal;
 import org.xwiki.ckeditor.test.po.MacroDialogSelectModal;
+import org.xwiki.ckeditor.test.po.RichTextAreaElement;
 import org.xwiki.test.ui.po.BaseElement;
 import org.xwiki.test.ui.po.editor.EditPage;
 
@@ -33,12 +36,14 @@ import org.xwiki.test.ui.po.editor.EditPage;
  */
 public class AppLauncherMacroEditor extends BaseElement
 {
+    private final CKEditor editor;
+
     /**
      * Waits for the WYSIWYG editor of the current page.
      */
     public AppLauncherMacroEditor()
     {
-        new CKEditor("content").waitToLoad();
+        this.editor = new CKEditor("content").waitToLoad();
     }
 
     /**
@@ -93,6 +98,18 @@ public class AppLauncherMacroEditor extends BaseElement
         }
         getDriver().waitUntilElementIsVisible(checkbox);
         getDriver().findElement(checkbox).click();
+    }
+
+    /**
+     * Applies the parameters of the macro window, and waits until the editor has rendered the macro again: saving the
+     * page before that would save the output of the macro instead of the macro.
+     */
+    public void submitMacro()
+    {
+        RichTextAreaElement textArea = this.editor.getRichTextArea();
+        String refreshCounter = textArea.getRefreshCounter();
+        new MacroDialogEditModal().clickSubmit();
+        getDriver().waitUntilCondition(driver -> !Objects.equals(textArea.getRefreshCounter(), refreshCounter));
     }
 
     /**

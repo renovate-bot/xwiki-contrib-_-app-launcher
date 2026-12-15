@@ -26,7 +26,6 @@ import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
-import org.xwiki.ckeditor.test.po.MacroDialogEditModal;
 import org.xwiki.contrib.applauncher.test.po.AppLauncherAdministrationPage;
 import org.xwiki.contrib.applauncher.test.po.AppLauncherBlock;
 import org.xwiki.contrib.applauncher.test.po.AppLauncherMacroEditor;
@@ -138,13 +137,13 @@ class AppLauncherIT
 
         setup.gotoPage(EDITED, "edit", "editor=wysiwyg");
         AppLauncherMacroEditor editor = new AppLauncherMacroEditor();
-        MacroDialogEditModal modal = editor.insertMacro();
+        editor.insertMacro();
         // The applications are only chosen with the selection source.
         assertFalse(editor.isShortcutPickerDisplayed());
         editor.selectSource("selection");
         editor.toggleShortcut(OPTIONAL);
         editor.toggleShortcut(MANDATORY);
-        modal.clickSubmit();
+        editor.submitMacro();
         editor.saveAndView();
 
         setup.login(READER, PASSWORD);
@@ -164,9 +163,9 @@ class AppLauncherIT
 
         setup.gotoPage(EDITED, "edit", "editor=wysiwyg");
         AppLauncherMacroEditor editor = new AppLauncherMacroEditor();
-        MacroDialogEditModal modal = editor.editMacro();
+        editor.editMacro();
         editor.toggleShortcut(OPTIONAL);
-        modal.clickSubmit();
+        editor.submitMacro();
         editor.saveAndView();
 
         new AppLauncherBlock().waitForShortcutIds(MANDATORY);
