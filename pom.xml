@@ -29,7 +29,7 @@
   </parent>
   <groupId>org.xwiki.contrib.applauncher</groupId>
   <artifactId>app-launcher</artifactId>
-  <version>1.0.1-SNAPSHOT</version>
+  <version>1.0.1</version>
   <name>App Launcher - Parent POM</name>
   <packaging>pom</packaging>
   <description>Catalog of approved web applications, displayed as personal favorites or as page-level
@@ -46,7 +46,7 @@
     <connection>scm:git:git://github.com/xwiki-contrib/app-launcher.git</connection>
     <developerConnection>scm:git:git@github.com:xwiki-contrib/app-launcher.git</developerConnection>
     <url>https://github.com/xwiki-contrib/app-launcher/tree/main</url>
-    <tag>HEAD</tag>
+    <tag>app-launcher-1.0.1</tag>
   </scm>
   <developers>
     <developer>
