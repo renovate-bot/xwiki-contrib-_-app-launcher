@@ -32,6 +32,10 @@
   <packaging>xar</packaging>
   <description>Catalog of approved web applications: XWiki classes, sheets, administration section and
     translations.</description>
+  <properties>
+    <xwiki.extension.name>App Launcher</xwiki.extension.name>
+    <xwiki.extension.category>application</xwiki.extension.category>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.xwiki.contrib.applauncher</groupId>

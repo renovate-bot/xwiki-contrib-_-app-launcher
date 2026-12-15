@@ -31,6 +31,10 @@
   <name>App Launcher - REST API</name>
   <packaging>jar</packaging>
   <description>REST resources exposing the shortcut catalog and user favorites.</description>
+  <properties>
+    <xwiki.extension.name>App Launcher REST API</xwiki.extension.name>
+    <xwiki.extension.category>api</xwiki.extension.category>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.xwiki.contrib.applauncher</groupId>

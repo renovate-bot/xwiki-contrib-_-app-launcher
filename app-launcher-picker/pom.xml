@@ -31,6 +31,10 @@
   <name>App Launcher - Picker</name>
   <packaging>jar</packaging>
   <description>Macro parameter picker used to select shortcuts in the WYSIWYG macro editor.</description>
+  <properties>
+    <xwiki.extension.name>App Launcher Picker</xwiki.extension.name>
+    <xwiki.extension.category>api</xwiki.extension.category>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.xwiki.contrib.applauncher</groupId>

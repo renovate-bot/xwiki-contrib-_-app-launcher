@@ -32,6 +32,10 @@
   <packaging>jar</packaging>
   <description>Script services giving read access to the shortcut catalog and user favorites, and administration of
     the catalog.</description>
+  <properties>
+    <xwiki.extension.name>App Launcher Script Service</xwiki.extension.name>
+    <xwiki.extension.category>api</xwiki.extension.category>
+  </properties>
   <dependencies>
     <dependency>
       <groupId>org.xwiki.contrib.applauncher</groupId>
