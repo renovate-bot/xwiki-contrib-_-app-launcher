@@ -81,4 +81,25 @@
       <scope>test</scope>
     </dependency>
   </dependencies>
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-javadoc-plugin</artifactId>
+        <configuration>
+          <!-- app-launcher-default only has internal packages, which are excluded from the Javadoc: it has no apidocs
+               directory, so the automatic detection of the module links starts a separate Maven build to generate
+               them, which fails ("Error occurred during initialization of VM"). Disable the detection and declare the
+               only useful link, to app-launcher-api, with the URL the detection computes. -->
+          <detectOfflineLinks>false</detectOfflineLinks>
+          <offlineLinks>
+            <offlineLink>
+              <url>https://extensions.xwiki.org?id=${project.groupId}:app-launcher-api:${project.version}:::/xwiki-commons-pom/xwiki-platform/xwiki-platform-core/parent-platform/app-launcher/app-launcher-api/apidocs</url>
+              <location>${project.basedir}/../app-launcher-api/target/reports/apidocs</location>
+            </offlineLink>
+          </offlineLinks>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
 </project>
