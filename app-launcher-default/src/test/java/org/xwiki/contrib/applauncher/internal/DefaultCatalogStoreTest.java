@@ -20,14 +20,13 @@
 package org.xwiki.contrib.applauncher.internal;
 
 import java.net.URI;
+import java.time.Instant;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.time.Instant;
-import java.util.Date;
-import org.xwiki.model.reference.DocumentReference;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -35,6 +34,7 @@ import org.junit.jupiter.api.extension.RegisterExtension;
 import org.xwiki.contrib.applauncher.Category;
 import org.xwiki.contrib.applauncher.Label;
 import org.xwiki.contrib.applauncher.Shortcut;
+import org.xwiki.model.reference.DocumentReference;
 import org.xwiki.query.Query;
 import org.xwiki.query.QueryException;
 import org.xwiki.query.QueryManager;

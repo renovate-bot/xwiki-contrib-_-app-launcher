@@ -32,6 +32,7 @@
   <packaging>jar</packaging>
   <description>Rendering macro app-launcher, and their display layouts.</description>
   <properties>
+    <xwiki.extension.components>org.xwiki.rendering.macro.Macro/app-launcher</xwiki.extension.components>
     <xwiki.extension.name>App Launcher Macro</xwiki.extension.name>
     <xwiki.extension.category>macro</xwiki.extension.category>
   </properties>

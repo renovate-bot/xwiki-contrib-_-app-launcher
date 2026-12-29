@@ -20,9 +20,9 @@
 package org.xwiki.contrib.applauncher.internal;
 
 import java.io.ByteArrayInputStream;
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
-import java.util.Date;
 
 import javax.inject.Named;
 
