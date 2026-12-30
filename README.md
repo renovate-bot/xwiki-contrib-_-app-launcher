@@ -27,9 +27,8 @@ display them where users need them.
 
 ## Installation
 
-Once released, the extension will be installable from the Extension Manager (search for *App Launcher*). Until then,
-build it (see below), copy the JARs of the modules into `WEB-INF/lib`, restart XWiki, then import the `app-launcher-ui`
-XAR from *Administration > Content > Import*. The extension needs no programming right to be used.
+Install the extension from the Extension Manager: search for *App Launcher*, then install it. The extension needs no
+programming right to be used.
 
 ## Usage
 
@@ -106,6 +105,9 @@ Build with JDK 17 or 21.
 mvn clean install              # build and unit tests
 mvn clean install -Pquality    # with quality checks (coverage, API compatibility, checkstyle)
 ```
+
+To try a development version, copy the JARs of the modules into `WEB-INF/lib`, restart XWiki, then import the
+`app-launcher-ui` XAR from *Administration > Content > Import*.
 
 ## License
 
