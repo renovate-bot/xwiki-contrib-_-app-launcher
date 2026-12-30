@@ -85,6 +85,21 @@ public class AppLauncherBlock extends BaseElement
     }
 
     /**
+     * Waits until XWiki has added its image menu (lightbox, download) to the images of the page.
+     *
+     * @param id the identifier of a displayed shortcut
+     * @return whether the shortcut has an image menu
+     */
+    public boolean hasImageMenu(String id)
+    {
+        // The menus are added when the page is ready: this callback, registered later, is called after that.
+        getDriver().executeAsyncScript("const done = arguments[arguments.length - 1];"
+            + "require(['jquery', 'xwiki-lightbox'], $ => $(() => done()));");
+        return !getDriver().findElementsWithoutWaiting(
+            By.cssSelector(CARD + WITH_ID + id + "'] .lightbox-toggle")).isEmpty();
+    }
+
+    /**
      * @return whether the block links to the management of the applications of the user
      */
     public boolean canManage()

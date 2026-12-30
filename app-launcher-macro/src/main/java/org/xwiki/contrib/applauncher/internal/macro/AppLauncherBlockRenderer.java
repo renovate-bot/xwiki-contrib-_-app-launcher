@@ -141,6 +141,8 @@ public class AppLauncherBlockRenderer
         Map<String, String> parameters = new LinkedHashMap<>();
         parameters.put(CLASS_PARAMETER, "app-launcher-block app-launcher-" + mode.getHint());
         parameters.put("data-app-launcher-block", blockType);
+        // The logos are decorative and displayed in links: no image menu (lightbox, download) on them.
+        parameters.put("data-xwiki-lightbox", "false");
         parameters.putAll(attributes);
         if (mode != DisplayMode.ICONS) {
             addActions(parameters);

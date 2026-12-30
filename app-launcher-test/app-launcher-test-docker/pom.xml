@@ -49,6 +49,13 @@
       <version>${platform.version}</version>
       <type>xar</type>
     </dependency>
+    <!-- Adds a menu to the images of the content, which must leave the logos alone. -->
+    <dependency>
+      <groupId>org.xwiki.platform</groupId>
+      <artifactId>xwiki-platform-image-lightbox-ui</artifactId>
+      <version>${platform.version}</version>
+      <type>xar</type>
+    </dependency>
     <dependency>
       <groupId>org.xwiki.contrib.applauncher</groupId>
       <artifactId>app-launcher-test-pageobjects</artifactId>

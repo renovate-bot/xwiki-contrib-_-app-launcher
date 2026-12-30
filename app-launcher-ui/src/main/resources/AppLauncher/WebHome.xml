@@ -194,7 +194,7 @@
         &lt;h2&gt;#appLauncherText('applauncher.apps.mine')&lt;/h2&gt;
         &lt;p class="app-launcher-page-order-hint"&gt;#appLauncherText('applauncher.apps.mine.orderHint')&lt;/p&gt;
         &lt;p class="sr-only app-launcher-page-order-status" role="status"&gt;&lt;/p&gt;
-        &lt;div class="app-launcher-block app-launcher-bar" data-app-launcher-block="all" data-app-launcher-actions="true" data-app-launcher-user="true" data-app-launcher-labels="$escapetool.xml($jsontool.serialize($appLauncherLabels))"&gt;
+        &lt;div class="app-launcher-block app-launcher-bar" data-app-launcher-block="all" data-xwiki-lightbox="false" data-app-launcher-actions="true" data-app-launcher-user="true" data-app-launcher-labels="$escapetool.xml($jsontool.serialize($appLauncherLabels))"&gt;
           &lt;ul class="app-launcher-cards"&gt;&lt;/ul&gt;
         &lt;/div&gt;
       &lt;/section&gt;
@@ -203,7 +203,7 @@
     #if ($appLauncherUser)
       &lt;section class="app-launcher-page-recommended" hidden&gt;
         &lt;h2&gt;#appLauncherText('applauncher.user.recommended')&lt;/h2&gt;
-        &lt;div class="app-launcher-block app-launcher-bar" data-app-launcher-block="all" data-app-launcher-actions="true" data-app-launcher-user="true" data-app-launcher-labels="$escapetool.xml($jsontool.serialize($appLauncherLabels))"&gt;
+        &lt;div class="app-launcher-block app-launcher-bar" data-app-launcher-block="all" data-xwiki-lightbox="false" data-app-launcher-actions="true" data-app-launcher-user="true" data-app-launcher-labels="$escapetool.xml($jsontool.serialize($appLauncherLabels))"&gt;
           &lt;ul class="app-launcher-cards"&gt;&lt;/ul&gt;
         &lt;/div&gt;
       &lt;/section&gt;
@@ -211,7 +211,7 @@
     #foreach ($appLauncherCategory in $appLauncherDisplayed)
       &lt;section class="app-launcher-page-category" data-app-launcher-category="$escapetool.xml($appLauncherCategory.id())"&gt;
         &lt;h2&gt;$escapetool.xml($appLauncherCategory.label())&lt;/h2&gt;
-        &lt;div class="app-launcher-block app-launcher-bar" data-app-launcher-block="all" data-app-launcher-actions="true"#if ($appLauncherUser) data-app-launcher-user="true"#end data-app-launcher-labels="$escapetool.xml($jsontool.serialize($appLauncherLabels))"&gt;
+        &lt;div class="app-launcher-block app-launcher-bar" data-app-launcher-block="all" data-xwiki-lightbox="false" data-app-launcher-actions="true"#if ($appLauncherUser) data-app-launcher-user="true"#end data-app-launcher-labels="$escapetool.xml($jsontool.serialize($appLauncherLabels))"&gt;
           &lt;ul class="app-launcher-cards"&gt;
             #foreach ($appLauncherShortcut in $appLauncherByCategory.get($appLauncherCategory.id()))
               #appLauncherCard($appLauncherShortcut)

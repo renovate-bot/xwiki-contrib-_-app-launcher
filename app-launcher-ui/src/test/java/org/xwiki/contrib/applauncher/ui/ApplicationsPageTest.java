@@ -110,6 +110,7 @@ class ApplicationsPageTest extends PageTest
         Element block = document.selectFirst("section[data-app-launcher-category=dev] .app-launcher-block");
         assertTrue(block.hasClass("app-launcher-bar"));
         assertEquals("true", block.attr("data-app-launcher-actions"));
+        assertEquals("false", block.attr("data-xwiki-lightbox"));
         assertNotNull(block.attr("data-app-launcher-labels"));
         Element link = block.selectFirst("li[data-app-launcher-id=wiki] a.app-launcher-card-link");
         assertEquals("https://wiki.example.org/?a=1&b=2", link.attr("href"));

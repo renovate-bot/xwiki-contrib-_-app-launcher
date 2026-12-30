@@ -254,6 +254,24 @@ class AppLauncherIT
         assertEquals(List.of("omega=Beta", "alpha=Stable"), getAllowedValues(setup, "label"));
     }
 
+    /**
+     * The logos are decorative and displayed in links: XWiki must not add its image menu to them.
+     */
+    @Test
+    @Order(8)
+    void logosHaveNoImageMenu(TestUtils setup)
+    {
+        setup.loginAsSuperAdmin();
+        for (DocumentReference page : List.of(SELECTION, new DocumentReference("xwiki", "AppLauncher", "WebHome"))) {
+            setup.gotoPage(page);
+            AppLauncherBlock block = new AppLauncherBlock();
+            for (String id : List.of(OPTIONAL, MANDATORY)) {
+                assertTrue(block.hasLogo(id), page + " " + id);
+                assertFalse(block.hasImageMenu(id), page + " " + id);
+            }
+        }
+    }
+
     private void createCategory(String id, String label, String order)
     {
         AppLauncherAdministrationPage form = AppLauncherAdministrationPage.gotoPage("&appLauncherForm=category");
