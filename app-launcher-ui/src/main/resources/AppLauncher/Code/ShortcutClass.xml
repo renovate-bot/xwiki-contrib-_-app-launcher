@@ -109,7 +109,7 @@
       <separators/>
       <size>1</size>
       <sort>none</sort>
-      <sql>select doc.name, category.label from Document doc, doc.object(AppLauncher.Code.CategoryClass) as category where doc.space = 'AppLauncher.Data.Categories' order by category.order, category.label</sql>
+      <sql>select doc.name, labelProp.value from XWikiDocument as doc, BaseObject as obj, StringProperty as labelProp, IntegerProperty as orderProp where doc.space = 'AppLauncher.Data.Categories' and obj.name = doc.fullName and obj.className = 'AppLauncher.Code.CategoryClass' and labelProp.id.id = obj.id and labelProp.id.name = 'label' and orderProp.id.id = obj.id and orderProp.id.name = 'order' order by orderProp.value, labelProp.value</sql>
       <unmodifiable>0</unmodifiable>
       <validationMessage/>
       <validationRegExp/>
@@ -134,7 +134,7 @@
       <separators/>
       <size>1</size>
       <sort>none</sort>
-      <sql>select doc.name, label.text from Document doc, doc.object(AppLauncher.Code.LabelClass) as label where doc.space = 'AppLauncher.Data.Labels' order by label.text</sql>
+      <sql>select doc.name, textProp.value from XWikiDocument as doc, BaseObject as obj, StringProperty as textProp where doc.space = 'AppLauncher.Data.Labels' and obj.name = doc.fullName and obj.className = 'AppLauncher.Code.LabelClass' and textProp.id.id = obj.id and textProp.id.name = 'text' order by textProp.value</sql>
       <unmodifiable>0</unmodifiable>
       <validationMessage/>
       <validationRegExp/>

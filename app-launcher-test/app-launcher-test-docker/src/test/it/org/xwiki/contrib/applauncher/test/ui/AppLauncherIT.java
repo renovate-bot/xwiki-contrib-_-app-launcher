@@ -22,6 +22,7 @@ package org.xwiki.contrib.applauncher.test.ui;
 import java.io.File;
 import java.util.List;
 
+import org.apache.commons.httpclient.methods.GetMethod;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
@@ -30,6 +31,9 @@ import org.xwiki.contrib.applauncher.test.po.AppLauncherAdministrationPage;
 import org.xwiki.contrib.applauncher.test.po.AppLauncherBlock;
 import org.xwiki.contrib.applauncher.test.po.AppLauncherMacroEditor;
 import org.xwiki.model.reference.DocumentReference;
+import org.xwiki.rest.model.jaxb.PropertyValue;
+import org.xwiki.rest.model.jaxb.PropertyValues;
+import org.xwiki.rest.resources.classes.ClassPropertyValuesResource;
 import org.xwiki.test.docker.junit5.TestConfiguration;
 import org.xwiki.test.docker.junit5.UITest;
 import org.xwiki.test.ui.TestUtils;
@@ -228,6 +232,61 @@ class AppLauncherIT
         block.selectFilter("all");
         block.waitForRecommendedIds(OPTIONAL);
         assertEquals(List.of(OPTIONAL), block.getRecommendedIds());
+    }
+
+    /**
+     * The category and label properties of a shortcut offer the categories by display order then label, and the labels
+     * by text. The identifiers are not in that order.
+     */
+    @Test
+    @Order(7)
+    void shortcutPropertiesOfferTheCategoriesAndLabels(TestUtils setup) throws Exception
+    {
+        setup.loginAsSuperAdmin();
+        // The category created by the first scenario has the default order, 0.
+        createCategory("zeta", "Accounts", "0");
+        createCategory("archives", "Archives", "1");
+        createLabel("alpha", "Stable");
+        createLabel("omega", "Beta");
+
+        assertEquals(List.of("zeta=Accounts", CATEGORY + "=Tools", "archives=Archives"),
+            getAllowedValues(setup, "category"));
+        assertEquals(List.of("omega=Beta", "alpha=Stable"), getAllowedValues(setup, "label"));
+    }
+
+    private void createCategory(String id, String label, String order)
+    {
+        AppLauncherAdministrationPage form = AppLauncherAdministrationPage.gotoPage("&appLauncherForm=category");
+        form.type("id", id);
+        form.type("label", label);
+        form.type("order", order);
+        form.save();
+    }
+
+    private void createLabel(String id, String text)
+    {
+        AppLauncherAdministrationPage form = AppLauncherAdministrationPage.gotoPage("&appLauncherForm=label");
+        form.type("id", id);
+        form.type("text", text);
+        form.save();
+    }
+
+    private List<String> getAllowedValues(TestUtils setup, String property) throws Exception
+    {
+        GetMethod response = setup.rest().executeGet(ClassPropertyValuesResource.class, "xwiki",
+            "AppLauncher.Code.ShortcutClass", property);
+        try {
+            assertEquals(200, response.getStatusCode());
+            PropertyValues values = setup.rest().toResource(response.getResponseBodyAsStream());
+            return values.getPropertyValues().stream().map(AppLauncherIT::describe).toList();
+        } finally {
+            response.releaseConnection();
+        }
+    }
+
+    private static String describe(PropertyValue value)
+    {
+        return value.getValue() + "=" + value.getMetaData().get("label");
     }
 
     private void createShortcut(String id, String name, String url, String logo, boolean byDefault)
